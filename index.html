@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>mathfyturunantrigono</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turunan Trigonometri - Materi Pembelajaran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-button.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .formula-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .example-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+            color: white;
+        }
+        .concept-box {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-rose-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">📚 Turunan Trigonometri</h1>
+            <p class="text-lg text-gray-600">Guru: Khairunnisa, S.Pd</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="flex flex-wrap justify-center mb-8 bg-white rounded-xl shadow-lg p-2">
+            <button class="tab-button px-6 py-3 mx-1 my-1 rounded-lg font-semibold transition-all duration-300 active" onclick="showTab('pemahaman')">
+                🎯 Pemahaman Dasar
+            </button>
+            <button class="tab-button px-6 py-3 mx-1 my-1 rounded-lg font-semibold transition-all duration-300" onclick="showTab('rumus-dasar')">
+                📐 Rumus Dasar
+            </button>
+            <button class="tab-button px-6 py-3 mx-1 my-1 rounded-lg font-semibold transition-all duration-300" onclick="showTab('pangkat-koefisien')">
+                🔢 Pangkat & Koefisien
+            </button>
+            <button class="tab-button px-6 py-3 mx-1 my-1 rounded-lg font-semibold transition-all duration-300" onclick="showTab('aturan-rantai')">
+                🔗 Aturan Rantai
+            </button>
+            <button class="tab-button px-6 py-3 mx-1 my-1 rounded-lg font-semibold transition-all duration-300" onclick="showTab('kombinasi')">
+                🎯 Kombinasi
+            </button>
+
+            <button class="tab-button px-6 py-3 mx-1 my-1 rounded-lg font-semibold transition-all duration-300" onclick="showTab('latihan')">
+                ✏️ Latihan
+            </button>
+
+        </div>
+
+        <!-- Tab Content -->
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <!-- Pemahaman Dasar -->
+            <div id="pemahaman" class="tab-content active">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">🧭 Pengantar: Hubungan Turunan Aljabar & Trigonometri</h2>
+                
+                <div class="concept-box">
+                    <h3 class="text-xl font-bold mb-4">Konsepnya Sama, Bentuk Fungsinya yang Berbeda!</h3>
+                    <p class="text-lg leading-relaxed mb-4">
+                        Turunan trigonometri menggunakan konsep yang sama persis dengan turunan aljabar yang sudah Anda pelajari. 
+                        Yang berubah hanya bentuk fungsinya - dari fungsi aljabar menjadi fungsi trigonometri.
+                    </p>
+                    
+                    <div class="bg-white bg-opacity-20 rounded-lg p-6 mt-4">
+                        <h4 class="text-lg font-bold mb-4">Perbandingan Sederhana:</h4>
+                        <div class="grid md:grid-cols-2 gap-6 text-lg">
+                            <div>
+                                <h5 class="font-bold text-yellow-200 mb-2">Turunan Aljabar:</h5>
+                                <div class="space-y-2">
+                                    <div>$\frac{d}{dx}[x^2] = 2x$</div>
+                                    <div>$\frac{d}{dx}[3x] = 3$</div>
+                                    <div>$\frac{d}{dx}[x^3] = 3x^2$</div>
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-yellow-200 mb-2">Turunan Trigonometri:</h5>
+                                <div class="space-y-2">
+                                    <div>$\frac{d}{dx}[\sin x] = \cos x$</div>
+                                    <div>$\frac{d}{dx}[3\sin x] = 3\cos x$</div>
+                                    <div>$\frac{d}{dx}[\cos x] = -\sin x$</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mt-8">
+                    <div class="bg-gradient-to-r from-green-400 to-blue-500 rounded-lg p-6 text-white">
+                        <h4 class="text-xl font-bold mb-3">🔍 Prinsip yang Sama</h4>
+                        <ul class="space-y-2">
+                            <li>• Aturan konstanta tetap berlaku</li>
+                            <li>• Aturan penjumlahan tetap berlaku</li>
+                            <li>• Aturan rantai tetap berlaku</li>
+                            <li>• Aturan perkalian tetap berlaku</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-purple-400 to-pink-500 rounded-lg p-6 text-white">
+                        <h4 class="text-xl font-bold mb-3">📊 Yang Berubah</h4>
+                        <ul class="space-y-2">
+                            <li>• Bentuk fungsi (sin, cos, tan)</li>
+                            <li>• Rumus turunan spesifik</li>
+                            <li>• Pola hasil turunan</li>
+                            <li>• Tanda positif/negatif</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-6 bg-yellow-50 border-l-4 border-yellow-400 rounded-r-lg">
+                    <h4 class="text-lg font-bold text-yellow-800 mb-2">💡 Kunci Sukses!</h4>
+                    <p class="text-yellow-700">
+                        Jika Anda sudah menguasai turunan aljabar, maka Anda tinggal menghapal rumus-rumus turunan trigonometri. 
+                        Semua aturan diferensiasi yang sudah dipelajari tetap berlaku!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Rumus Dasar -->
+            <div id="rumus-dasar" class="tab-content">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">📐 Rumus Dasar Turunan Trigonometri</h2>
+                
+                <div class="formula-box">
+                    <h3 class="text-2xl font-bold mb-4">🔹 Tabel Rumus Dasar Turunan Fungsi Trigonometri</h3>
+                    
+                    <div class="bg-white bg-opacity-20 rounded-lg p-6">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-lg">
+                                <thead>
+                                    <tr class="border-b-2 border-white border-opacity-30">
+                                        <th class="text-left py-3 px-4 font-bold">Fungsi</th>
+                                        <th class="text-left py-3 px-4 font-bold">Turunan</th>
+                                        <th class="text-left py-3 px-4 font-bold">Catatan</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="space-y-2">
+                                    <tr class="border-b border-white border-opacity-20">
+                                        <td class="py-3 px-4">$\sin x$</td>
+                                        <td class="py-3 px-4">$\cos x$</td>
+                                        <td class="py-3 px-4 text-sm">Positif</td>
+                                    </tr>
+                                    <tr class="border-b border-white border-opacity-20">
+                                        <td class="py-3 px-4">$\cos x$</td>
+                                        <td class="py-3 px-4">$-\sin x$</td>
+                                        <td class="py-3 px-4 text-sm text-red-200">Negatif!</td>
+                                    </tr>
+                                    <tr class="border-b border-white border-opacity-20">
+                                        <td class="py-3 px-4">$\tan x$</td>
+                                        <td class="py-3 px-4">$\sec^2 x$</td>
+                                        <td class="py-3 px-4 text-sm">Positif</td>
+                                    </tr>
+                                    <tr class="border-b border-white border-opacity-20">
+                                        <td class="py-3 px-4">$\cot x$</td>
+                                        <td class="py-3 px-4">$-\csc^2 x$</td>
+                                        <td class="py-3 px-4 text-sm text-red-200">Negatif!</td>
+                                    </tr>
+                                    <tr class="border-b border-white border-opacity-20">
+                                        <td class="py-3 px-4">$\sec x$</td>
+                                        <td class="py-3 px-4">$\sec x \tan x$</td>
+                                        <td class="py-3 px-4 text-sm">Positif</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4">$\csc x$</td>
+                                        <td class="py-3 px-4">$-\csc x \cot x$</td>
+                                        <td class="py-3 px-4 text-sm text-red-200">Negatif!</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">🔄 Pola dan Hubungan</h3>
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg p-6 text-white">
+                        <div class="grid md:grid-cols-3 gap-4 text-center">
+                            <div>
+                                <h4 class="font-bold mb-2">Sin → Cos</h4>
+                                <p>Turunan sin adalah cos</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2">Cos → -Sin</h4>
+                                <p>Turunan cos adalah -sin</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2">Tan → Sec²</h4>
+                                <p>Turunan tan adalah sec²</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="mt-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">🔹 Latihan Dasar</h3>
+                    <p class="text-gray-600 mb-6">Mari berlatih dengan soal-soal sederhana untuk memahami rumus dasar:</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gradient-to-r from-blue-100 to-blue-200 rounded-lg p-6">
+                            <h4 class="text-lg font-bold text-blue-800 mb-4">Latihan Cepat:</h4>
+                            <div class="space-y-3 text-blue-700">
+                                <div class="flex justify-between items-center">
+                                    <span>$\frac{d}{dx}(\sin x) = ?$</span>
+                                    <button class="text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600" onclick="showQuickAnswer(this, 'cos x')">Jawab</button>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span>$\frac{d}{dx}(\cos x) = ?$</span>
+                                    <button class="text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600" onclick="showQuickAnswer(this, '-sin x')">Jawab</button>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span>$\frac{d}{dx}(3\sin x) = ?$</span>
+                                    <button class="text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600" onclick="showQuickAnswer(this, '3cos x')">Jawab</button>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span>$\frac{d}{dx}(\tan x) = ?$</span>
+                                    <button class="text-xs bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600" onclick="showQuickAnswer(this, 'sec²x')">Jawab</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-green-100 to-green-200 rounded-lg p-6">
+                            <h4 class="text-lg font-bold text-green-800 mb-4">Tips Mengerjakan:</h4>
+                            <ul class="space-y-2 text-green-700">
+                                <li>• Ingat rumus dasar terlebih dahulu</li>
+                                <li>• Perhatikan tanda positif/negatif</li>
+                                <li>• Konstanta tetap dikalikan</li>
+                                <li>• Latih sampai hafal di luar kepala</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pangkat & Koefisien -->
+            <div id="pangkat-koefisien" class="tab-content">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">🔹 Turunan Trigonometri dengan Pangkat dan Koefisien</h2>
+                
+                <div class="concept-box">
+                    <h3 class="text-2xl font-bold mb-4">Menggabungkan Aturan Aljabar</h3>
+                    <p class="text-lg mb-4">
+                        Ketika fungsi trigonometri memiliki pangkat atau koefisien, kita menggunakan aturan aljabar yang sudah dipelajari:
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-6 text-lg">
+                        <div>
+                            <h4 class="font-bold mb-3">Aturan yang Digunakan:</h4>
+                            <ul class="space-y-2">
+                                <li>• Aturan rantai (chain rule)</li>
+                                <li>• Aturan hasil kali (product rule)</li>
+                                <li>• Aturan konstanta</li>
+                                <li>• Aturan pangkat</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-3">Contoh Sederhana:</h4>
+                            <div class="space-y-2">
+                                <div>$\frac{d}{dx}[2\sin x] = 2\cos x$</div>
+                                <div>$\frac{d}{dx}[\sin^2 x] = 2\sin x \cos x$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Contoh Penerapan Bertahap</h3>
+                    
+                    <div class="example-box">
+                        <h4 class="text-xl font-bold mb-3">Contoh 1: $y = 2\sin^2 x$</h4>
+                        <div class="space-y-3 text-lg">
+                            <div><strong>Langkah 1:</strong> Identifikasi - ini adalah $2 \cdot (\sin x)^2$</div>
+                            <div><strong>Langkah 2:</strong> Gunakan aturan rantai: $\frac{d}{dx}[u^2] = 2u \cdot u'$</div>
+                            <div><strong>Langkah 3:</strong> $u = \sin x$, maka $u' = \cos x$</div>
+                            <div><strong>Hasil:</strong> $\frac{d}{dx}[2\sin^2 x] = 2 \cdot 2\sin x \cdot \cos x = 4\sin x \cos x$</div>
+                            <div class="bg-white bg-opacity-20 rounded p-3 mt-3">
+                                <strong>Atau bisa ditulis:</strong> $= 2\sin(2x)$ (menggunakan identitas trigonometri)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4 class="text-xl font-bold mb-3">Contoh 2: $y = x^2 \cos x$</h4>
+                        <div class="space-y-3 text-lg">
+                            <div><strong>Langkah 1:</strong> Ini adalah perkalian dua fungsi, gunakan aturan hasil kali</div>
+                            <div><strong>Aturan:</strong> $(uv)' = u'v + uv'$</div>
+                            <div><strong>Langkah 2:</strong> $u = x^2$, $u' = 2x$; $v = \cos x$, $v' = -\sin x$</div>
+                            <div><strong>Hasil:</strong> $\frac{d}{dx}[x^2 \cos x] = 2x \cos x + x^2(-\sin x)$</div>
+                            <div class="bg-white bg-opacity-20 rounded p-3 mt-3">
+                                <strong>Sederhanakan:</strong> $= 2x\cos x - x^2\sin x = x(2\cos x - x\sin x)$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-6 bg-green-50 border border-green-200 rounded-lg">
+                    <h4 class="text-lg font-bold text-green-800 mb-3">✅ Strategi Mengerjakan:</h4>
+                    <ol class="text-green-700 space-y-2 list-decimal list-inside">
+                        <li>Identifikasi jenis fungsi (pangkat, perkalian, atau komposisi)</li>
+                        <li>Tentukan aturan yang akan digunakan</li>
+                        <li>Terapkan aturan step by step</li>
+                        <li>Jangan lupa turunan fungsi trigonometri dasar</li>
+                        <li>Sederhanakan hasil akhir jika memungkinkan</li>
+                    </ol>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Latihan Mandiri</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gradient-to-r from-orange-100 to-red-100 rounded-lg p-6">
+                            <h4 class="text-lg font-bold text-red-800 mb-4">Coba Kerjakan:</h4>
+                            <div class="space-y-3 text-red-700">
+                                <div>1. $\frac{d}{dx}[3\cos^2 x]$</div>
+                                <div>2. $\frac{d}{dx}[x \sin x]$</div>
+                                <div>3. $\frac{d}{dx}[\sin^3 x]$</div>
+                                <div>4. $\frac{d}{dx}[2x^2 \tan x]$</div>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-r from-blue-100 to-purple-100 rounded-lg p-6">
+                            <h4 class="text-lg font-bold text-purple-800 mb-4">Kunci Jawaban:</h4>
+                            <div class="space-y-3 text-purple-700 text-sm">
+                                <div>1. $-6\cos x \sin x = -3\sin(2x)$</div>
+                                <div>2. $\sin x + x\cos x$</div>
+                                <div>3. $3\sin^2 x \cos x$</div>
+                                <div>4. $4x\tan x + 2x^2\sec^2 x$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aturan Rantai -->
+            <div id="aturan-rantai" class="tab-content">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">🔗 Aturan Rantai dalam Trigonometri</h2>
+                
+                <div class="concept-box">
+                    <h3 class="text-2xl font-bold mb-4">Konsep Aturan Rantai</h3>
+                    <p class="text-lg mb-4">
+                        Ketika fungsi trigonometri memiliki argumen yang bukan hanya $x$, kita perlu menggunakan aturan rantai:
+                    </p>
+                    <div class="text-xl text-center bg-white bg-opacity-20 rounded-lg p-4">
+                        $\frac{d}{dx}[f(g(x))] = f'(g(x)) \cdot g'(x)$
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">🔹 Turunan Trigonometri Berantai (Chain Rule)</h3>
+                    <p class="text-gray-600 mb-6">Ketika fungsi trigonometri memiliki argumen yang bukan hanya $x$, kita perlu menggunakan aturan rantai.</p>
+                    
+                    <div class="example-box">
+                        <h4 class="text-xl font-bold mb-3">Contoh 1: $y = \sin(3x)$</h4>
+                        <div class="space-y-3 text-lg">
+                            <div><strong>Langkah 1:</strong> Identifikasi fungsi dalam: $u = 3x$</div>
+                            <div><strong>Langkah 2:</strong> Turunan fungsi dalam: $\frac{du}{dx} = 3$</div>
+                            <div><strong>Langkah 3:</strong> Terapkan aturan rantai: $\frac{d}{dx}[\sin(u)] = \cos(u) \cdot u'$</div>
+                            <div><strong>Hasil:</strong> $\frac{d}{dx}[\sin(3x)] = \cos(3x) \cdot 3 = 3\cos(3x)$</div>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4 class="text-xl font-bold mb-3">Contoh 2: $y = \cos(2x + 5)$</h4>
+                        <div class="space-y-3 text-lg">
+                            <div><strong>Langkah 1:</strong> Identifikasi fungsi dalam: $u = 2x + 5$</div>
+                            <div><strong>Langkah 2:</strong> Turunan fungsi dalam: $\frac{du}{dx} = 2$</div>
+                            <div><strong>Langkah 3:</strong> Terapkan aturan rantai: $\frac{d}{dx}[\cos(u)] = -\sin(u) \cdot u'$</div>
+                            <div><strong>Hasil:</strong> $\frac{d}{dx}[\cos(2x + 5)] = -\sin(2x + 5) \cdot 2 = -2\sin(2x + 5)$</div>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4 class="text-xl font-bold mb-3">Contoh 3: $y = \tan(x^2 - 3x)$</h4>
+                        <div class="space-y-3 text-lg">
+                            <div><strong>Langkah 1:</strong> Identifikasi fungsi dalam: $u = x^2 - 3x$</div>
+                            <div><strong>Langkah 2:</strong> Turunan fungsi dalam: $\frac{du}{dx} = 2x - 3$</div>
+                            <div><strong>Langkah 3:</strong> Terapkan aturan rantai: $\frac{d}{dx}[\tan(u)] = \sec^2(u) \cdot u'$</div>
+                            <div><strong>Hasil:</strong> $\frac{d}{dx}[\tan(x^2 - 3x)] = \sec^2(x^2 - 3x) \cdot (2x - 3)$</div>
+                            <div class="bg-white bg-opacity-20 rounded p-3 mt-3">
+                                <strong>Sederhanakan:</strong> $= (2x - 3)\sec^2(x^2 - 3x)$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-6 bg-green-50 border border-green-200 rounded-lg">
+                    <h4 class="text-lg font-bold text-green-800 mb-3">✅ Langkah-Langkah:</h4>
+                    <ol class="text-green-700 space-y-2 list-decimal list-inside">
+                        <li>Identifikasi fungsi luar (trigonometri) dan fungsi dalam</li>
+                        <li>Turunkan fungsi luar, biarkan fungsi dalam tetap</li>
+                        <li>Kalikan dengan turunan fungsi dalam</li>
+                        <li>Sederhanakan hasil akhir</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Kombinasi -->
+            <div id="kombinasi" class="tab-content">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">🔹 Kombinasi dan Soal Kontekstual</h2>
+                
+                <div class="concept-box">
+                    <h3 class="text-2xl font-bold mb-4">Menggabungkan Semua Aturan</h3>
+                    <p class="text-lg mb-4">
+                        Pada tingkat lanjut, kita akan menghadapi soal yang menggabungkan berbagai aturan diferensiasi. 
+                        Kunci sukses adalah mengidentifikasi aturan mana yang harus digunakan terlebih dahulu.
+                    </p>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Jenis-Jenis Kombinasi</h3>
+                    
+                    <div class="example-box">
+                        <h4 class="text-xl font-bold mb-3">1. Hasil Kali: $y = x \sin x$</h4>
+                        <div class="space-y-3 text-lg">
+                            <div><strong>Aturan:</strong> $(uv)' = u'v + uv'$</div>
+                            <div><strong>Langkah:</strong> $u = x$, $u' = 1$; $v = \sin x$, $v' = \cos x$</div>
+                            <div><strong>Hasil:</strong> $\frac{d}{dx}[x \sin x] = 1 \cdot \sin x + x \cdot \cos x = \sin x + x\cos x$</div>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4 class="text-xl font-bold mb-3">2. Hasil Bagi: $y = \frac{\cos x}{x}$</h4>
+                        <div class="space-y-3 text-lg">
+                            <div><strong>Aturan:</strong> $\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$</div>
+                            <div><strong>Langkah:</strong> $u = \cos x$, $u' = -\sin x$; $v = x$, $v' = 1$</div>
+                            <div><strong>Hasil:</strong> $\frac{d}{dx}\left[\frac{\cos x}{x}\right] = \frac{(-\sin x)(x) - (\cos x)(1)}{x^2}$</div>
+                            <div class="bg-white bg-opacity-20 rounded p-3 mt-3">
+                                <strong>Sederhanakan:</strong> $= \frac{-x\sin x - \cos x}{x^2} = -\frac{x\sin x + \cos x}{x^2}$
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4 class="text-xl font-bold mb-3">3. Campuran Pangkat dan Fungsi: $y = (2x + 1) \tan(3x)$</h4>
+                        <div class="space-y-3 text-lg">
+                            <div><strong>Aturan:</strong> Kombinasi aturan hasil kali dan aturan rantai</div>
+                            <div><strong>Langkah 1:</strong> $u = 2x + 1$, $u' = 2$</div>
+                            <div><strong>Langkah 2:</strong> $v = \tan(3x)$, $v' = \sec^2(3x) \cdot 3 = 3\sec^2(3x)$</div>
+                            <div><strong>Hasil:</strong> $\frac{d}{dx}[(2x + 1) \tan(3x)] = 2 \tan(3x) + (2x + 1) \cdot 3\sec^2(3x)$</div>
+                            <div class="bg-white bg-opacity-20 rounded p-3 mt-3">
+                                <strong>Sederhanakan:</strong> $= 2\tan(3x) + 3(2x + 1)\sec^2(3x)$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-6 bg-orange-50 border border-orange-200 rounded-lg">
+                    <h4 class="text-lg font-bold text-orange-800 mb-3">🎯 Strategi Menghadapi Soal Kompleks:</h4>
+                    <ol class="text-orange-700 space-y-2 list-decimal list-inside">
+                        <li><strong>Identifikasi struktur</strong> - Apakah perkalian, pembagian, atau komposisi?</li>
+                        <li><strong>Tentukan prioritas</strong> - Aturan mana yang diterapkan terlebih dahulu?</li>
+                        <li><strong>Kerjakan bertahap</strong> - Jangan terburu-buru, satu langkah demi satu langkah</li>
+                        <li><strong>Periksa hasil</strong> - Pastikan tidak ada kesalahan tanda atau perhitungan</li>
+                        <li><strong>Sederhanakan</strong> - Faktorkan atau gunakan identitas trigonometri jika memungkinkan</li>
+                    </ol>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Latihan Kombinasi</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gradient-to-r from-purple-100 to-pink-100 rounded-lg p-6">
+                            <h4 class="text-lg font-bold text-purple-800 mb-4">Soal Tantangan:</h4>
+                            <div class="space-y-4 text-purple-700">
+                                <div>
+                                    <strong>1.</strong> $\frac{d}{dx}\left[\frac{\sin(2x)}{x^2 + 1}\right]$
+                                </div>
+                                <div>
+                                    <strong>2.</strong> $\frac{d}{dx}[x^2 \cos(3x - 1)]$
+                                </div>
+                                <div>
+                                    <strong>3.</strong> $\frac{d}{dx}[\sin^2(x^2)]$
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-r from-green-100 to-teal-100 rounded-lg p-6">
+                            <h4 class="text-lg font-bold text-green-800 mb-4">Petunjuk:</h4>
+                            <div class="space-y-4 text-green-700 text-sm">
+                                <div>
+                                    <strong>1.</strong> Gunakan aturan hasil bagi + aturan rantai
+                                </div>
+                                <div>
+                                    <strong>2.</strong> Gunakan aturan hasil kali + aturan rantai
+                                </div>
+                                <div>
+                                    <strong>3.</strong> Gunakan aturan rantai berlapis (chain rule dua kali)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Latihan -->
+            <div id="latihan" class="tab-content">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">✏️ Latihan Soal</h2>
+                
+                <div class="bg-gradient-to-r from-pink-400 to-rose-500 rounded-lg p-6 text-white mb-8">
+                    <h3 class="text-xl font-bold mb-4">🎯 Petunjuk Pengerjaan</h3>
+                    <p class="text-lg">
+                        Kerjakan soal-soal berikut dengan teliti. Tuliskan jawaban Anda pada kolom yang tersedia. 
+                        Gunakan rumus dasar dan aturan rantai yang telah dipelajari.
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="border-2 border-pink-200 rounded-lg p-6 bg-pink-50">
+                        <h4 class="text-lg font-bold mb-3 text-pink-800">Soal 1:</h4>
+                        <p class="text-lg mb-4">Tentukan $\frac{d}{dx}[\sin(5x) + \cos(3x)]$</p>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                            <input type="text" class="w-full p-3 border border-pink-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500" placeholder="Tuliskan jawaban di sini...">
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-rose-200 rounded-lg p-6 bg-rose-50">
+                        <h4 class="text-lg font-bold mb-3 text-rose-800">Soal 2:</h4>
+                        <p class="text-lg mb-4">Tentukan $\frac{d}{dx}[\tan(x^3 + 2x)]$</p>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                            <input type="text" class="w-full p-3 border border-rose-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-rose-500" placeholder="Tuliskan jawaban di sini...">
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-pink-200 rounded-lg p-6 bg-pink-50">
+                        <h4 class="text-lg font-bold mb-3 text-pink-800">Soal 3:</h4>
+                        <p class="text-lg mb-4">Tentukan $\frac{d}{dx}[x \sin(2x)]$</p>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                            <input type="text" class="w-full p-3 border border-pink-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500" placeholder="Tuliskan jawaban di sini...">
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-rose-200 rounded-lg p-6 bg-rose-50">
+                        <h4 class="text-lg font-bold mb-3 text-rose-800">Soal 4:</h4>
+                        <p class="text-lg mb-4">Tentukan $\frac{d}{dx}[\cos^2(3x)]$</p>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                            <input type="text" class="w-full p-3 border border-rose-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-rose-500" placeholder="Tuliskan jawaban di sini...">
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-pink-200 rounded-lg p-6 bg-pink-50">
+                        <h4 class="text-lg font-bold mb-3 text-pink-800">Soal 5:</h4>
+                        <p class="text-lg mb-4">Tentukan $\frac{d}{dx}[\sin(x^2) \cos(x)]$</p>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                            <input type="text" class="w-full p-3 border border-pink-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500" placeholder="Tuliskan jawaban di sini...">
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-rose-200 rounded-lg p-6 bg-rose-50">
+                        <h4 class="text-lg font-bold mb-3 text-rose-800">Soal 6:</h4>
+                        <p class="text-lg mb-4">Tentukan $\frac{d}{dx}\left[\frac{\sin x}{x^2 + 1}\right]$</p>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                            <input type="text" class="w-full p-3 border border-rose-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-rose-500" placeholder="Tuliskan jawaban di sini...">
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-pink-200 rounded-lg p-6 bg-pink-50">
+                        <h4 class="text-lg font-bold mb-3 text-pink-800">Soal 7:</h4>
+                        <p class="text-lg mb-4">Tentukan $\frac{d}{dx}[\tan^3(2x)]$</p>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                            <input type="text" class="w-full p-3 border border-pink-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500" placeholder="Tuliskan jawaban di sini...">
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-rose-200 rounded-lg p-6 bg-rose-50">
+                        <h4 class="text-lg font-bold mb-3 text-rose-800">Soal 8:</h4>
+                        <p class="text-lg mb-4">Tentukan $\frac{d}{dx}[\sec(x^2 + 1)]$</p>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                            <input type="text" class="w-full p-3 border border-rose-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-rose-500" placeholder="Tuliskan jawaban di sini...">
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-pink-200 rounded-lg p-6 bg-pink-50">
+                        <h4 class="text-lg font-bold mb-3 text-pink-800">Soal 9:</h4>
+                        <p class="text-lg mb-4">Tentukan $\frac{d}{dx}[\cos(x^3 - 2x^2 + x)]$</p>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                            <input type="text" class="w-full p-3 border border-pink-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-pink-500" placeholder="Tuliskan jawaban di sini...">
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-rose-200 rounded-lg p-6 bg-rose-50">
+                        <h4 class="text-lg font-bold mb-3 text-rose-800">Soal 10:</h4>
+                        <p class="text-lg mb-4">Tentukan $\frac{d}{dx}[(x^2 + 3x) \cot(4x)]$</p>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jawaban Anda:</label>
+                            <input type="text" class="w-full p-3 border border-rose-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-rose-500" placeholder="Tuliskan jawaban di sini...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-6 bg-gradient-to-r from-pink-600 to-rose-600 rounded-lg text-white text-center">
+                    <h3 class="text-xl font-bold mb-2">📝 Selesai Mengerjakan?</h3>
+                    <p class="text-lg">Diskusikan jawaban Anda dengan teman atau konsultasikan dengan guru untuk mendapatkan feedback!</p>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Re-render MathJax for the new content
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+
+
+        function showQuickAnswer(button, answer) {
+            const parent = button.parentElement;
+            const existingAnswer = parent.querySelector('.quick-answer');
+            
+            if (existingAnswer) {
+                existingAnswer.remove();
+                button.textContent = 'Jawab';
+                button.classList.remove('bg-gray-500');
+                button.classList.add('bg-blue-500', 'hover:bg-blue-600');
+            } else {
+                const answerDiv = document.createElement('div');
+                answerDiv.className = 'quick-answer text-sm font-bold text-blue-900 mt-1';
+                answerDiv.innerHTML = `Jawaban: $${answer}$`;
+                parent.appendChild(answerDiv);
+                
+                button.textContent = 'Sembunyikan';
+                button.classList.remove('bg-blue-500', 'hover:bg-blue-600');
+                button.classList.add('bg-gray-500');
+                
+                // Re-render MathJax for the new answer
+                if (window.MathJax) {
+                    MathJax.typesetPromise();
+                }
+            }
+        }
+
+        // Initialize MathJax when page loads
+        window.addEventListener('load', function() {
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98aa0f9c61fb5ffa',t:'MTc1OTgwNTExMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+    
+  </body>
+  
+</html>
